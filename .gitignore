@@ -1,0 +1,13 @@
+# Environment variables - never commit this
+.env
+
+# Dependencies
+node_modules/
+
+# PM2 logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

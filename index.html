@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/zista/">
+<title>Zista — Style Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--bg2:#111;--card:#1a1a1a;--card2:#222;
+  --gold:#c9a84c;--gold-l:#e8c96d;--gold-d:#a07830;
+  --t1:#f5f5f5;--t2:#aaa;--tm:#666;
+  --border:#2a2a2a;--bg:#0a0a0a;
+  --b-gold:rgba(201,168,76,.3);
+  --sh:0 4px 20px rgba(0,0,0,.5);
+  --sh-g:0 4px 20px rgba(201,168,76,.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;background:rgba(10,10,10,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--b-gold);transition:.3s}
+nav.scrolled{padding:.65rem 5%}
+.logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);letter-spacing:3px;text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--t2);text-decoration:none;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.cart-btn{position:relative;background:none;border:none;color:var(--t1);font-size:1.25rem;cursor:pointer;transition:color .3s}
+.cart-btn:hover{color:var(--gold)}
+.cart-badge{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#000;font-size:.6rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:none;align-items:center;justify-content:center}
+.cart-badge.on{display:flex}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.hbg span{display:block;width:24px;height:2px;background:var(--gold);transition:.3s}
+
+/* MOBILE MENU */
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:2rem;color:var(--t1);text-decoration:none;transition:color .3s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-close{position:absolute;top:20px;right:25px;background:none;border:none;color:var(--t2);font-size:1.8rem;cursor:pointer}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 5% 60px;background:linear-gradient(135deg,#0a0a0a 0%,#1a1208 50%,#0a0a0a 100%)}
+#hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop') center/cover no-repeat;opacity:.12}
+.hero-inner{position:relative;z-index:2;max-width:780px}
+.hero-pill{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;letter-spacing:4px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:1.5rem}
+.hero-title{font-size:clamp(3rem,8vw,5.5rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.hero-title span{color:var(--gold);font-style:italic}
+.hero-sub{font-size:1rem;color:var(--t2);letter-spacing:3px;text-transform:uppercase;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--gold);color:#000;padding:13px 34px;border:none;cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:.3s}
+.btn-p:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:var(--sh-g)}
+.btn-o{background:transparent;color:var(--gold);padding:13px 34px;border:1px solid var(--gold);cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:.3s}
+.btn-o:hover{background:rgba(201,168,76,.08);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.h-stat-n{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold)}
+.h-stat-l{font-size:.72rem;color:var(--tm);letter-spacing:1px;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.s-head{text-align:center;margin-bottom:3rem}
+.s-badge{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.8rem}
+.s-title{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.8rem}
+.s-line{width:60px;height:2px;background:linear-gradient(to right,var(--gold-d),var(--gold),var(--gold-d));margin:0 auto 1rem}
+.s-sub{color:var(--t2);max-width:500px;margin:0 auto;line-height:1.7}
+
+/* COLLECTIONS */
+#collections{background:var(--bg2)}
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto}
+.col-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;border-radius:3px}
+.col-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.col-card:hover img{transform:scale(1.08)}
+.col-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.05) 60%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2rem}
+.col-label{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;margin-bottom:.3rem}
+.col-count{font-size:.72rem;color:var(--gold);letter-spacing:2px}
+.col-btn{margin-top:1rem;padding:7px 22px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;transition:.3s;opacity:0;transform:translateY(10px)}
+.col-card:hover .col-btn{opacity:1;transform:translateY(0)}
+.col-btn:hover{background:var(--gold);color:#000}
+
+/* PRODUCTS */
+#products{background:var(--bg)}
+.filter-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.ftab{padding:7px 22px;border:1px solid var(--border);background:transparent;color:var(--t2);cursor:pointer;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;transition:.3s;border-radius:2px}
+.ftab.active,.ftab:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05)}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.p-card{background:var(--card);border-radius:3px;overflow:hidden;transition:.3s;border:1px solid var(--border)}
+.p-card:hover{transform:translateY(-6px);box-shadow:var(--sh-g);border-color:var(--b-gold)}
+.p-img{position:relative;overflow:hidden;aspect-ratio:3/4}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p-card:hover .p-img img{transform:scale(1.06)}
+.p-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-size:.62rem;font-weight:700;letter-spacing:1px;padding:3px 10px;text-transform:uppercase}
+.p-wish{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.6);border:none;color:#fff;width:33px;height:33px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;transition:.3s}
+.p-wish:hover{background:var(--gold);color:#000}
+.p-wish.on{background:#e74c3c;color:#fff}
+.p-info{padding:1.1rem}
+.p-cat{font-size:.68rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:.35rem}
+.p-name{font-family:'Playfair Display',serif;font-size:.98rem;margin-bottom:.35rem}
+.p-stars{color:var(--gold);font-size:.72rem;margin-bottom:.7rem}
+.p-stars span{color:var(--tm);font-size:.72rem;margin-left:3px}
+.p-row{display:flex;align-items:center;justify-content:space-between}
+.p-price{font-size:1.05rem;font-weight:600;color:var(--gold)}
+.p-orig{font-size:.82rem;color:var(--tm);text-decoration:line-through;margin-left:5px}
+.atc{background:transparent;border:1px solid var(--b-gold);color:var(--gold);padding:7px 12px;cursor:pointer;font-size:.72rem;letter-spacing:1px;transition:.3s;border-radius:2px}
+.atc:hover,.atc.done{background:var(--gold);color:#000}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto}
+.ab-img{position:relative}
+.ab-img img{width:100%;border-radius:3px}
+.ab-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:#000;padding:1.5rem;text-align:center;border-radius:3px}
+.ab-badge .n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700}
+.ab-badge .l{font-size:.68rem;letter-spacing:1px;text-transform:uppercase}
+.ab-text p{color:var(--t2);line-height:1.8;margin-bottom:1.2rem}
+.ab-feats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0}
+.ab-feat{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--t2)}
+.ab-feat i{color:var(--gold)}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--bg)}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.t-card{background:var(--card);padding:1.8rem;border-radius:3px;border:1px solid var(--border);transition:border-color .3s}
+.t-card:hover{border-color:var(--b-gold)}
+.t-q{font-size:2.5rem;color:var(--gold);line-height:1;margin-bottom:.8rem;font-family:'Playfair Display',serif}
+.t-text{color:var(--t2);line-height:1.7;margin-bottom:1.3rem;font-style:italic;font-size:.92rem}
+.t-author{display:flex;align-items:center;gap:.8rem}
+.t-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-d)}
+.t-name{font-weight:600;font-size:.88rem}
+.t-role{font-size:.72rem;color:var(--tm)}
+.t-stars{color:var(--gold);font-size:.75rem;margin-bottom:.15rem}
+
+/* NEWSLETTER */
+#newsletter{background:linear-gradient(135deg,#111 0%,#1a1208 50%,#111 100%);border-top:1px solid var(--b-gold);border-bottom:1px solid var(--b-gold)}
+.nl-inner{max-width:580px;margin:0 auto;text-align:center}
+.nl-form{display:flex;margin-top:2rem}
+.nl-input{flex:1;padding:13px 18px;background:rgba(255,255,255,.05);border:1px solid var(--b-gold);border-right:none;color:var(--t1);font-size:.88rem;outline:none}
+.nl-input::placeholder{color:var(--tm)}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{padding:13px 26px;background:var(--gold);color:#000;border:none;cursor:pointer;font-size:.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:background .3s}
+.nl-btn:hover{background:var(--gold-l)}
+
+/* FOOTER */
+footer{background:#080808;padding:60px 5% 30px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;max-width:1200px;margin:0 auto 2.5rem}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);letter-spacing:3px;display:block;margin-bottom:.9rem}
+.f-desc{color:var(--tm);font-size:.88rem;line-height:1.7;margin-bottom:1.3rem}
+.f-socials{display:flex;gap:.7rem}
+.f-soc{width:35px;height:35px;border-radius:50%;border:1px solid var(--border);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:.3s;text-decoration:none}
+.f-soc:hover{border-color:var(--gold);color:var(--gold)}
+.f-col h4{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.f-col ul{list-style:none}
+.f-col ul li{margin-bottom:.6rem}
+.f-col ul li a{color:var(--tm);text-decoration:none;font-size:.88rem;transition:color .3s}
+.f-col ul li a:hover{color:var(--gold)}
+.f-contact{display:flex;align-items:center;gap:.7rem;color:var(--tm);font-size:.88rem;margin-bottom:.7rem}
+.f-contact i{color:var(--gold);width:14px}
+.f-bottom{border-top:1px solid var(--border);padding-top:1.3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;max-width:1200px;margin:0 auto}
+.f-copy{font-size:.78rem;color:var(--tm)}
+.f-pay{display:flex;align-items:center;gap:.6rem}
+.f-pay i{font-size:1.4rem;color:#555}
+
+/* CART SIDEBAR */
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-ov.open{opacity:1;pointer-events:all}
+.cart-side{position:fixed;top:0;right:-430px;width:420px;max-width:100vw;height:100vh;background:var(--card);border-left:1px solid var(--b-gold);z-index:2001;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-side.open{right:0}
+.cart-hdr{padding:1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-hdr h3{font-family:'Playfair Display',serif;font-size:1.25rem}
+.cart-x{background:none;border:none;color:var(--t2);font-size:1.2rem;cursor:pointer;transition:color .3s}
+.cart-x:hover{color:var(--gold)}
+.cart-body{flex:1;overflow-y:auto;padding:1rem 1.4rem}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--tm)}
+.cart-empty i{font-size:2.8rem;color:var(--border);margin-bottom:.8rem;display:block}
+.c-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.c-item img{width:68px;height:88px;object-fit:cover;border-radius:2px}
+.c-det{flex:1}
+.c-nm{font-size:.88rem;font-weight:500;margin-bottom:.25rem}
+.c-ct{font-size:.72rem;color:var(--tm);margin-bottom:.4rem}
+.c-pr{font-size:.92rem;color:var(--gold);font-weight:600}
+.c-qty{display:flex;align-items:center;gap:.45rem;margin-top:.45rem}
+.q-btn{width:25px;height:25px;border:1px solid var(--b-gold);background:none;color:var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;border-radius:2px;transition:.3s}
+.q-btn:hover{background:var(--gold);color:#000}
+.q-v{font-size:.88rem;min-width:22px;text-align:center}
+.c-rm{background:none;border:none;color:var(--tm);cursor:pointer;font-size:.82rem;align-self:flex-start;transition:color .3s}
+.c-rm:hover{color:#e74c3c}
+.cart-ft{padding:1.4rem;border-top:1px solid var(--border)}
+.c-row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--t2);margin-bottom:.6rem}
+.c-total{display:flex;justify-content:space-between;font-size:1.05rem;font-weight:600;border-top:1px solid var(--border);padding-top:.6rem;margin-bottom:1.3rem}
+.c-total span:last-child{color:var(--gold)}
+.chk-btn{width:100%;padding:15px;background:var(--gold);color:#000;border:none;cursor:pointer;font-size:.88rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:.3s;border-radius:2px}
+.chk-btn:hover{background:var(--gold-l)}
+
+/* MUSIC */
+.music-btn{position:fixed;bottom:28px;left:28px;z-index:999;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#000;border:none;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(201,168,76,.4);transition:.3s}
+.music-btn:hover{transform:scale(1.1)}
+.music-btn.playing{animation:pulse 2s infinite}
+.yt-wrap{position:fixed;bottom:86px;left:28px;z-index:998;width:0;height:0;overflow:hidden;border-radius:8px;box-shadow:var(--sh);transition:.3s}
+.yt-wrap.open{width:280px;height:158px}
+.yt-wrap iframe{width:100%;height:100%;border:none}
+@keyframes pulse{0%,100%{box-shadow:0 4px 15px rgba(201,168,76,.4)}50%{box-shadow:0 4px 28px rgba(201,168,76,.8)}}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;z-index:3000;background:var(--card);border:1px solid var(--b-gold);color:var(--t1);padding:12px 18px;border-radius:3px;font-size:.82rem;transform:translateX(120%);transition:transform .4s;display:flex;align-items:center;gap:.7rem;max-width:280px}
+.toast.on{transform:translateX(0)}
+.toast i{color:var(--gold)}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:.7s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hbg{display:flex}
+  .col-grid{grid-template-columns:1fr 1fr}
+  .ab-grid{grid-template-columns:1fr}
+  .ab-badge{bottom:10px;right:10px}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  section{padding:60px 4%}
+  .col-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .nl-form{flex-direction:column}
+  .nl-input{border-right:1px solid var(--b-gold)}
+  .f-grid{grid-template-columns:1fr}
+  .cart-side{width:100vw}
+  .music-btn{bottom:18px;left:18px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">ZISTA</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="hbg" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#collections" onclick="toggleMenu()">Collections</a>
+  <a href="#products" onclick="toggleMenu()">Shop</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner rev">
+    <span class="hero-pill">New Collection 2025</span>
+    <h1 class="hero-title">Wear Bold.<br><span>Live Zista.</span></h1>
+    <p class="hero-sub">Style Without Limits</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-p">Shop Now</a>
+      <a href="#collections" class="btn-o">Explore Collections</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="h-stat-n">500+</div><div class="h-stat-l">Products</div></div>
+      <div><div class="h-stat-n">12K+</div><div class="h-stat-l">Happy Customers</div></div>
+      <div><div class="h-stat-n">4.9★</div><div class="h-stat-l">Avg Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="s-head rev">
+    <span class="s-badge">Browse by Category</span>
+    <h2 class="s-title">Our Collections</h2>
+    <div class="s-line"></div>
+    <p class="s-sub">Curated fashion for every age and every occasion</p>
+  </div>
+  <div class="col-grid rev">
+    <div class="col-card" onclick="filterTo('men')">
+      <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=600&auto=format&fit=crop" alt="Men" loading="lazy">
+      <div class="col-ov">
+        <div class="col-label">Men's</div>
+        <div class="col-count">48 STYLES</div>
+        <button class="col-btn">Explore</button>
+      </div>
+    </div>
+    <div class="col-card" onclick="filterTo('women')">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop" alt="Women" loading="lazy">
+      <div class="col-ov">
+        <div class="col-label">Women's</div>
+        <div class="col-count">64 STYLES</div>
+        <button class="col-btn">Explore</button>
+      </div>
+    </div>
+    <div class="col-card" onclick="filterTo('kids')">
+      <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&auto=format&fit=crop" alt="Kids" loading="lazy">
+      <div class="col-ov">
+        <div class="col-label">Kids'</div>
+        <div class="col-count">32 STYLES</div>
+        <button class="col-btn">Explore</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="s-head rev">
+    <span class="s-badge">Handpicked For You</span>
+    <h2 class="s-title">Featured Products</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="filter-row rev">
+    <button class="ftab active" data-f="all" onclick="filterProducts('all',this)">All</button>
+    <button class="ftab" data-f="men" onclick="filterProducts('men',this)">Men</button>
+    <button class="ftab" data-f="women" onclick="filterProducts('women',this)">Women</button>
+    <button class="ftab" data-f="kids" onclick="filterProducts('kids',this)">Kids</button>
+  </div>
+  <div class="p-grid" id="pgrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-grid">
+    <div class="ab-img rev">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&auto=format&fit=crop" alt="About Zista" loading="lazy">
+      <div class="ab-badge"><div class="n">5+</div><div class="l">Years of Style</div></div>
+    </div>
+    <div class="rev">
+      <span class="s-badge">Our Story</span>
+      <h2 class="s-title">Crafted with Passion,<br>Worn with Pride</h2>
+      <div class="s-line" style="margin:1rem 0"></div>
+      <p class="ab-text"><p style="color:var(--t2);line-height:1.8;margin-bottom:1.2rem">At Zista, fashion is more than clothing — it's a statement, a feeling, a lifestyle. Born from a love of craftsmanship and a vision for inclusive style, we bring collections that move with you through every chapter of life.</p>
+      <p style="color:var(--t2);line-height:1.8;margin-bottom:1.2rem">From everyday essentials to statement pieces, every Zista garment is thoughtfully designed with premium fabrics and meticulous attention to detail.</p></p>
+      <div class="ab-feats">
+        <div class="ab-feat"><i class="fas fa-check-circle"></i> Premium Fabrics</div>
+        <div class="ab-feat"><i class="fas fa-check-circle"></i> Ethical Sourcing</div>
+        <div class="ab-feat"><i class="fas fa-check-circle"></i> Free Returns</div>
+        <div class="ab-feat"><i class="fas fa-check-circle"></i> Fast Shipping</div>
+      </div>
+      <a href="#products" class="btn-p" style="margin-top:1.2rem">Shop The Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="s-head rev">
+    <span class="s-badge">Customer Love</span>
+    <h2 class="s-title">What They Say</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="t-grid rev">
+    <div class="t-card">
+      <div class="t-q">"</div>
+      <p class="t-text">The quality of the fabric is outstanding. I ordered the embroidered kurta set and received so many compliments. Zista has earned a loyal customer!</p>
+      <div class="t-author">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&crop=face" alt="" class="t-avatar" loading="lazy">
+        <div><div class="t-stars">★★★★★</div><div class="t-name">Priya Sharma</div><div class="t-role">Fashion Blogger, Mumbai</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-q">"</div>
+      <p class="t-text">Bought the slim fit suit for a wedding — it fit perfectly and looked incredibly sharp. The packaging was premium too. Will definitely shop again.</p>
+      <div class="t-author">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&crop=face" alt="" class="t-avatar" loading="lazy">
+        <div><div class="t-stars">★★★★★</div><div class="t-name">Arjun Mehta</div><div class="t-role">Software Engineer, Bangalore</div></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-q">"</div>
+      <p class="t-text">Ordered kids' clothes for my daughter's birthday. They were adorable, comfortable, and she absolutely loved them. Fast delivery too!</p>
+      <div class="t-author">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&auto=format&fit=crop&crop=face" alt="" class="t-avatar" loading="lazy">
+        <div><div class="t-stars">★★★★★</div><div class="t-name">Neha Kapoor</div><div class="t-role">Interior Designer, Delhi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="nl-inner rev">
+    <span class="s-badge">Stay in the Loop</span>
+    <h2 class="s-title">Get Exclusive Offers</h2>
+    <div class="s-line"></div>
+    <p class="s-sub">Subscribe and be the first to know about new arrivals, flash sales, and members-only deals.</p>
+    <form class="nl-form" onsubmit="nlSubmit(event)">
+      <input type="email" class="nl-input" placeholder="Enter your email address" required>
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="f-grid">
+    <div>
+      <span class="f-logo">ZISTA</span>
+      <p class="f-desc">Style Without Limits. Premium fashion for men, women, and kids. Crafted with love, worn with pride.</p>
+      <div class="f-socials">
+        <a href="#" class="f-soc"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="f-soc"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="f-soc"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="f-soc"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <div class="f-contact"><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra</div>
+      <div class="f-contact"><i class="fas fa-phone"></i> +91 98765 43210</div>
+      <div class="f-contact"><i class="fas fa-envelope"></i> hello@zista.in</div>
+      <div class="f-contact"><i class="fas fa-clock"></i> Mon–Sat, 10am–7pm</div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span class="f-copy">© 2025 Zista. All rights reserved. Secured by Razorpay.</span>
+    <div class="f-pay">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-amex"></i>
+      <i class="fab fa-cc-paypal"></i>
+    </div>
+  </div>
+</footer>
+
+<!-- CART OVERLAY + SIDEBAR -->
+<div class="cart-ov" id="cartOv" onclick="closeCart()"></div>
+<div class="cart-side" id="cartSide">
+  <div class="cart-hdr">
+    <h3>Your Bag <span id="cartCount" style="font-size:.82rem;color:var(--tm);font-family:'Inter',sans-serif">(0 items)</span></h3>
+    <button class="cart-x" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your bag is empty</p></div>
+  </div>
+  <div class="cart-ft" id="cartFt" style="display:none">
+    <div class="c-row"><span>Subtotal</span><span id="cSub">₹0</span></div>
+    <div class="c-row"><span>Shipping</span><span style="color:#4caf50">Free</span></div>
+    <div class="c-total"><span>Total</span><span id="cTot">₹0</span></div>
+    <button class="chk-btn" onclick="startCheckout()"><i class="fas fa-lock" style="margin-right:8px"></i>Secure Checkout</button>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Toggle Mall Music">
+  <i class="fas fa-music" id="musicIco"></i>
+</button>
+<div class="yt-wrap" id="ytWrap">
+  <iframe id="ytFrame" src="" allow="autoplay;encrypted-media" allowfullscreen></iframe>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastTxt"></span></div>
+
+<!-- RAZORPAY -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+// ---- DATA ----
+const PRODUCTS = [
+  {id:1,name:"Classic Slim Fit Suit",cat:"men",price:4999,orig:6499,rating:4.8,rev:124,badge:"Bestseller",img:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop"},
+  {id:2,name:"Linen Casual Shirt",cat:"men",price:899,orig:1299,rating:4.5,rev:89,badge:"New",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop"},
+  {id:3,name:"Dark Wash Denim Jeans",cat:"men",price:1499,orig:1999,rating:4.6,rev:203,badge:null,img:"https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=400&auto=format&fit=crop"},
+  {id:4,name:"Premium Polo T-Shirt",cat:"men",price:599,orig:799,rating:4.4,rev:311,badge:"Sale",img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&auto=format&fit=crop"},
+  {id:5,name:"Floral Maxi Dress",cat:"women",price:1899,orig:2599,rating:4.9,rev:178,badge:"Bestseller",img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&auto=format&fit=crop"},
+  {id:6,name:"Embroidered Kurta Set",cat:"women",price:2299,orig:3199,rating:4.8,rev:94,badge:"New",img:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400&auto=format&fit=crop"},
+  {id:7,name:"Cropped Blazer",cat:"women",price:2999,orig:3999,rating:4.7,rev:67,badge:null,img:"https://images.unsplash.com/photo-1594938298603-c8148c4b984a?w=400&auto=format&fit=crop"},
+  {id:8,name:"High-Waist Trousers",cat:"women",price:1299,orig:1799,rating:4.5,rev:142,badge:"Sale",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&auto=format&fit=crop"},
+  {id:9,name:"Printed Cotton Tee",cat:"kids",price:399,orig:549,rating:4.6,rev:256,badge:"Popular",img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400&auto=format&fit=crop"},
+  {id:10,name:"Denim Dungaree",cat:"kids",price:799,orig:1099,rating:4.8,rev:133,badge:"New",img:"https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=400&auto=format&fit=crop"},
+  {id:11,name:"Party Frock",cat:"kids",price:999,orig:1399,rating:4.9,rev:88,badge:"Trending",img:"https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=400&auto=format&fit=crop"},
+  {id:12,name:"Cozy Hoodie",cat:"kids",price:699,orig:999,rating:4.7,rev:175,badge:null,img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&auto=format&fit=crop"},
+];
+
+let cart = [];
+let wishlist = [];
+let musicOn = false;
+
+// ---- RENDER PRODUCTS ----
+function renderProducts(filter='all'){
+  const list = filter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===filter);
+  document.getElementById('pgrid').innerHTML = list.map(p=>`
+    <div class="p-card rev">
+      <div class="p-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<span class="p-badge">${p.badge}</span>`:''}
+        <button class="p-wish ${wishlist.includes(p.id)?'on':''}" onclick="toggleWish(${p.id},this)">
+          <i class="${wishlist.includes(p.id)?'fas':'far'} fa-heart"></i>
+        </button>
+      </div>
+      <div class="p-info">
+        <div class="p-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}'s</div>
+        <div class="p-name">${p.name}</div>
+        <div class="p-stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}<span>${p.rating} (${p.rev})</span></div>
+        <div class="p-row">
+          <div><span class="p-price">₹${p.price.toLocaleString('en-IN')}</span><span class="p-orig">₹${p.orig.toLocaleString('en-IN')}</span></div>
+          <button class="atc" id="atc${p.id}" onclick="addToCart(${p.id})"><i class="fas fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  setTimeout(()=>document.querySelectorAll('.p-card').forEach(el=>el.classList.add('vis')),50);
+}
+
+// ---- FILTER ----
+function filterProducts(cat, btn){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderProducts(cat);
+}
+function filterTo(cat){
+  document.querySelector(`[data-f="${cat}"]`).click();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+// ---- CART ----
+function addToCart(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const ex = cart.find(x=>x.id===id);
+  ex ? ex.qty++ : cart.push({...p,qty:1});
+  const btn = document.getElementById('atc'+id);
+  if(btn){btn.classList.add('done');btn.innerHTML='<i class="fas fa-check"></i> Added';}
+  syncCart();
+  toast(`${p.name} added to bag!`);
+}
+
+function removeItem(id){
+  cart = cart.filter(x=>x.id!==id);
+  syncCart();
+}
+
+function changeQty(id,d){
+  const it = cart.find(x=>x.id===id);
+  if(!it) return;
+  it.qty+=d;
+  if(it.qty<=0) removeItem(id); else syncCart();
+}
+
+function syncCart(){
+  const qty = cart.reduce((s,i)=>s+i.qty,0);
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent=qty;
+  badge.classList.toggle('on',qty>0);
+  document.getElementById('cartCount').textContent=`(${qty} item${qty!==1?'s':''})`;
+  const body = document.getElementById('cartBody');
+  const ft = document.getElementById('cartFt');
+  if(cart.length===0){
+    body.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your bag is empty</p></div>';
+    ft.style.display='none';
+  } else {
+    body.innerHTML=cart.map(it=>`
+      <div class="c-item">
+        <img src="${it.img}" alt="${it.name}">
+        <div class="c-det">
+          <div class="c-nm">${it.name}</div>
+          <div class="c-ct">${it.cat}</div>
+          <div class="c-pr">₹${(it.price*it.qty).toLocaleString('en-IN')}</div>
+          <div class="c-qty">
+            <button class="q-btn" onclick="changeQty(${it.id},-1)"><i class="fas fa-minus"></i></button>
+            <span class="q-v">${it.qty}</span>
+            <button class="q-btn" onclick="changeQty(${it.id},1)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+        <button class="c-rm" onclick="removeItem(${it.id})"><i class="fas fa-trash"></i></button>
+      </div>
+    `).join('');
+    ft.style.display='block';
+    document.getElementById('cSub').textContent='₹'+total.toLocaleString('en-IN');
+    document.getElementById('cTot').textContent='₹'+total.toLocaleString('en-IN');
+  }
+}
+
+function openCart(){document.getElementById('cartSide').classList.add('open');document.getElementById('cartOv').classList.add('open');document.body.style.overflow='hidden';}
+function closeCart(){document.getElementById('cartSide').classList.remove('open');document.getElementById('cartOv').classList.remove('open');document.body.style.overflow='';}
+
+// ---- WISHLIST ----
+function toggleWish(id,btn){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+    btn.classList.remove('on');btn.innerHTML='<i class="far fa-heart"></i>';
+  } else {
+    wishlist.push(id);
+    btn.classList.add('on');btn.innerHTML='<i class="fas fa-heart"></i>';
+    toast('Added to wishlist!');
+  }
+}
+
+// ---- RAZORPAY (backend-integrated) ----
+let rzpKeyId = '';
+
+async function loadConfig(){
+  try {
+    const r = await fetch('api/config');
+    const d = await r.json();
+    rzpKeyId = d.key_id || '';
+  } catch(e){ console.warn('Could not load config', e); }
+}
+
+async function startCheckout(){
+  const total = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  if(!total) return;
+
+  // Step 1 — create order on server
+  let orderData;
+  try {
+    toast('Creating order...');
+    const r = await fetch('api/order/create', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        amount: total,
+        items: cart.map(i=>({id:i.id, name:i.name, cat:i.cat, price:i.price, qty:i.qty}))
+      })
+    });
+    orderData = await r.json();
+  } catch(e){
+    toast('Network error. Try again.');
+    return;
+  }
+  if(!orderData.success){ toast('Order creation failed.'); return; }
+
+  // Step 2 — open Razorpay modal with server order_id
+  const rzp = new Razorpay({
+    key: rzpKeyId,
+    amount: orderData.amount,
+    currency: 'INR',
+    name: 'Zista',
+    description: 'Fashion Purchase',
+    order_id: orderData.order_id,
+    method: {
+      upi:        1,
+      card:       1,
+      netbanking: 1,
+      wallet:     1,
+      emi:        0
+    },
+    handler: async function(response){
+      // Step 3 — verify signature on server
+      try {
+        const vr = await fetch('api/order/verify', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id:   response.razorpay_order_id,
+            razorpay_signature:  response.razorpay_signature,
+            items: cart.map(i=>({id:i.id, name:i.name, cat:i.cat, price:i.price, qty:i.qty})),
+            customer: { name:'', email:'', phone:'' }
+          })
+        });
+        const vd = await vr.json();
+        if(vd.success){
+          closeCart();
+          cart = [];
+          syncCart();
+          PRODUCTS.forEach(p=>{
+            const b=document.getElementById('atc'+p.id);
+            if(b){b.classList.remove('done');b.innerHTML='<i class="fas fa-plus"></i> Add';}
+          });
+          toast('Payment confirmed! Order #'+vd.order_db_id);
+        } else {
+          toast('Verification failed. Contact support.');
+        }
+      } catch(e){ toast('Could not verify payment. Contact support.'); }
+    },
+    theme:{ color:'#c9a84c' },
+    modal:{ ondismiss:()=>toast('Payment cancelled.') }
+  });
+  rzp.open();
+}
+
+// ---- MUSIC ----
+function toggleMusic(){
+  musicOn=!musicOn;
+  const wrap=document.getElementById('ytWrap');
+  const frame=document.getElementById('ytFrame');
+  const ico=document.getElementById('musicIco');
+  const btn=document.getElementById('musicBtn');
+  if(musicOn){
+    frame.src='https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&loop=1&playlist=jfKfPfyJRdk';
+    wrap.classList.add('open');btn.classList.add('playing');
+    ico.className='fas fa-pause';
+    toast('Mall vibes on!');
+  } else {
+    frame.src='';wrap.classList.remove('open');btn.classList.remove('playing');
+    ico.className='fas fa-music';
+  }
+}
+
+// ---- TOAST ----
+let toastT;
+function toast(msg){
+  const el=document.getElementById('toast');
+  document.getElementById('toastTxt').textContent=msg;
+  el.classList.add('on');clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('on'),3200);
+}
+
+// ---- MISC ----
+function toggleMenu(){
+  const m=document.getElementById('mobMenu');
+  m.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+async function nlSubmit(e){
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  try {
+    const r = await fetch('api/newsletter',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email})
+    });
+    const d = await r.json();
+    if(d.success){ e.target.reset(); toast('Subscribed! Welcome to the Zista family.'); }
+    else toast(d.message || 'Could not subscribe. Try again.');
+  } catch(e){ toast('Network error. Try again.'); }
+}
+
+// ---- SCROLL ----
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>60);
+  document.querySelectorAll('.rev:not(.vis)').forEach(el=>{
+    if(el.getBoundingClientRect().top<innerHeight-80) el.classList.add('vis');
+  });
+});
+
+// ---- INIT ----
+loadConfig();
+renderProducts();
+setTimeout(()=>document.querySelectorAll('.rev').forEach(el=>{
+  if(el.getBoundingClientRect().top<innerHeight-80) el.classList.add('vis');
+}),120);
+</script>
+</body>
+</html>
